@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track purchases, return deadlines, digital receipts and price-drop savings with Receipt Rewind.">
+  <meta name="theme-color" content="#0f172a">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Receipt Rewind | Purchase tracker</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="core.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="shell top-inner"><a href="./" class="brand"><img src="assets/logo.svg" alt="" width="40" height="40"><span>Receipt<span class="accent">Rewind</span><small>PERSONAL PURCHASE TRACKER</small></span></a><span class="local-label"><span class="dot"></span> Local & private</span></div></header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="welcome"><div><p class="eyebrow">YOUR MONEY, IN VIEW</p><h1 id="welcome">Make every purchase count.</h1><p>Keep receipts in one place, catch price drops and never miss a return deadline.</p></div><button id="newPurchase" class="primary" type="button">＋ Add purchase</button></section>
+    <section class="dashboard" aria-label="Purchase statistics">
+      <article class="stat"><span class="stat-icon">↗</span><p>Total spent</p><strong id="totalSpent">$0.00</strong><small>Original purchase prices</small></article>
+      <article class="stat positive"><span class="stat-icon">✓</span><p>Money saved</p><strong id="totalSaved">$0.00</strong><small>Confirmed adjustments</small></article>
+      <article class="stat positive"><span class="stat-icon">↘</span><p>Potential savings</p><strong id="potentialSavings">$0.00</strong><small>Additional price differences</small></article>
+      <article class="stat"><span class="stat-icon">$</span><p>Net spending</p><strong id="netSpending">$0.00</strong><small>Spent minus confirmed savings</small></article>
+      <article class="stat"><span class="stat-icon">◷</span><p>Active returns</p><strong id="activeReturns">0</strong><small>Within return window</small></article>
+      <article class="stat warning"><span class="stat-icon">!</span><p>Expiring soon</p><strong id="expiringSoon">0</strong><small>Due within 7 days</small></article>
+    </section>
+    <p id="storageWarning" class="notice error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="panel add-panel" aria-labelledby="formTitle" id="addPanel">
+        <div class="panel-heading"><div><p class="eyebrow">01 / CAPTURE</p><h2 id="formTitle">Add a purchase</h2><p>Enter the details from your receipt.</p></div></div>
+        <form id="purchaseForm">
+          <label for="item">Item name</label><input id="item" name="item" required maxlength="120" placeholder="Wireless headphones">
+          <label for="store">Store</label><input id="store" name="store" required maxlength="100" placeholder="Best Buy">
+          <div class="form-grid"><div><label for="price">Price ($)</label><input id="price" name="price" type="number" min="0" max="1000000" step="0.01" placeholder="0.00" required></div><div><label for="purchaseDate">Purchase date</label><input id="purchaseDate" name="purchaseDate" type="date" min="1900-01-01" required></div></div>
+          <label for="returnDays">Return window (days)</label><input id="returnDays" name="returnDays" type="number" min="0" max="3650" step="1" value="30" required><small class="hint">Check the retailer's actual policy.</small>
+          <div class="receipt-upload"><label for="receipt">Receipt photo <span class="muted">(optional)</span></label><input id="receipt" name="receipt" type="file" accept="image/jpeg,image/png,image/webp"><small class="hint">JPG, PNG, WebP · up to 15 MB before compression</small><div id="receiptPreview" class="preview" hidden><img id="previewImage" alt="Selected receipt preview"><div><p id="receiptInfo"></p><button type="button" id="removeReceipt" class="secondary small">Remove photo</button></div></div><button type="button" id="scanReceipt" class="secondary full" disabled>Scan receipt text (OCR)</button><p id="scanStatus" role="status" class="hint"></p><div id="ocrFields" hidden><label for="receiptText">Extracted text — review or edit</label><textarea id="receiptText" rows="5" maxlength="20000" placeholder="Recognized receipt text"></textarea><p class="hint">OCR may misread details. Copy the correct values into the fields above.</p></div></div>
+          <button id="addButton" class="primary full" type="submit">＋ Save purchase</button><p id="formMessage" role="status" class="notice" hidden></p>
+        </form>
+      </section>
+      <section class="panel list-panel" aria-labelledby="listTitle"><div class="panel-heading list-heading"><div><p class="eyebrow">02 / TRACK</p><h2 id="listTitle">Your purchases <span id="purchaseCount" class="count">0</span></h2><p>Earliest return deadline first.</p></div><button id="demoButton" type="button" class="secondary small">Load demo</button></div>
+        <div class="list-tools"><div><label for="search">Search purchases</label><input id="search" type="search" placeholder="Search items or stores"></div><div><label for="filter">Return status</label><select id="filter"><option value="all">All purchases</option><option value="active">Active (including soon)</option><option value="soon">Expiring soon</option><option value="expired">Expired</option></select></div></div>
+        <div class="legend"><span><i class="legend-dot green"></i> Active</span><span><i class="legend-dot yellow"></i> 0–7 days</span><span><i class="legend-dot gray"></i> Expired</span></div>
+        <div id="purchaseList" aria-label="Purchases"></div>
+      </section>
+    </div>
+    <footer><div><strong>Receipt Rewind</strong><p>Made for smarter shopping. Data stays in this browser.</p></div><div class="footer-links"><a href="https://github.com/SoupLabs/receipt-rewind" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a><span>MIT License</span></div></footer>
+  </main>
+  <template id="purchaseTemplate"><article class="purchase-card"><div class="card-top"><div class="item-icon" aria-hidden="true">▤</div><div class="card-title"><h3 class="item-name"></h3><p class="store-name"></p></div><div class="card-price"><strong class="original-price"></strong><small>original price</small></div></div><div class="deadline-row"><span class="deadline"></span><strong class="days-left"></strong></div><details class="price-section"><summary>Price tracker <span class="price-summary"></span></summary><div class="details-content"><label class="price-label">Current price ($)</label><div class="price-input-row"><input class="current-price" type="number" min="0" max="1000000" step="0.01" placeholder="Enter current price"><button class="update-price-button secondary" type="button">Update price</button></div><p class="savings-message" role="status"></p><div class="saved-row"><span class="saved-amount"></span><button class="savings-button primary small" type="button">Record savings</button></div></div></details><details class="receipt-section" hidden><summary>View receipt <span class="muted">Attached</span></summary><div class="details-content"><img class="receipt-image" alt="Purchase receipt" loading="lazy"><div class="ocr-saved" hidden><h4>Extracted receipt text</h4><pre></pre></div></div></details><div class="card-bottom"><small class="purchase-meta"></small><button class="delete-button" type="button">Delete</button></div></article></template>
+</body></html>
