@@ -2,7 +2,7 @@
 
 **Shop smarter. Never miss a return.** A responsive, browser-based purchase tracker that helps consumers organize receipts, monitor return deadlines, and identify price-adjustment opportunities. Built with vanilla web technologies, with no backend, account, or paid API.
 
-**Live demo (after deployment):** https://souplabs.github.io/receipt-rewind/
+**Live demo:** https://souplabs.github.io/receipt-rewind/
 
 ![Receipt Rewind desktop dashboard with sample purchases](assets/desktop-preview.png)
 
@@ -50,8 +50,7 @@ receipt-rewind/
 │   ├── desktop-preview.png    # Example data screenshot
 │   └── mobile-preview.png     # Mobile screenshot
 ├── tests/
-│   ├── core.test.cjs          # Dependency-free Node unit tests
-│   └── browser_smoke.py       # Chromium DOM smoke test with mocked storage/OCR
+│   └── core.test.cjs          # Dependency-free Node unit tests
 ├── .github/workflows/test.yml # Automated unit tests on push/PR
 ├── .nojekyll                  # Serve static files as-is on GitHub Pages
 ├── .gitignore
@@ -70,7 +69,7 @@ node --check core.js
 node --check script.js
 ```
 
-The optional browser harness requires Python, Pillow and Playwright (`pip install pillow playwright`, then `python -m playwright install chromium`). Run `python tests/browser_smoke.py`. To use an installed Chromium executable, set the `CHROMIUM_PATH` environment variable. The harness injects the actual HTML, CSS and JavaScript into a blank browser document, simulates persisted storage and stubs the OCR engine; it does not verify actual navigation, storage persistence across real browser restarts, CSP enforcement or real OCR. See [TESTING.md](TESTING.md) for the recorded results and manual acceptance checklist.
+See [TESTING.md](TESTING.md) for what to check by hand.
 
 ## Skills demonstrated
 
@@ -98,24 +97,6 @@ The optional browser harness requires Python, Pillow and Playwright (`pip instal
 - Move photos to IndexedDB for higher capacity and add image crop/rotation.
 - Add structured OCR suggestions with manual confirmation, additional languages, and an offline OCR bundle.
 - Add spending charts, currency settings, light mode, PWA support and optional reminders.
-
-## Deploy to GitHub Pages (free)
-
-1. Sign in as **SoupLabs** and create a **public** repository named `receipt-rewind`. Since this package includes README and LICENSE, leave initialization options unchecked.
-2. Extract the ZIP. In the repository, upload the **contents** of the extracted archive (not the enclosing folder or ZIP). `index.html`, `style.css`, `core.js` and `script.js` must be at the repository root. Preserve subfolders and dotfiles; if the web uploader omits them, use Git instead:
-   ```sh
-   git init
-   git add .
-   git commit -m "Launch Receipt Rewind"
-   git branch -M main
-   git remote add origin https://github.com/SoupLabs/receipt-rewind.git
-   git push -u origin main
-   ```
-3. In repository **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and click Save.
-4. Once GitHub reports a successful deployment, open **https://souplabs.github.io/receipt-rewind/**. Use HTTPS and test a new purchase, refresh, receipt upload and OCR on the live site.
-5. Add the live link to the repository About section. Do not upload real receipts, personal data, or browser storage exports.
-
-All internal assets use relative paths, so the app works under the repository subdirectory. No server or build configuration is required.
 
 ## License
 
